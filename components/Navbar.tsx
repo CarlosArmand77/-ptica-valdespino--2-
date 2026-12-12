@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { CalendarDays, ShoppingBag, Menu, X } from 'lucide-react';
 import { useCart } from '../App';
 import AppointmentModal from './AppointmentModal';
+import { trackAppointmentStart } from '../utils/analytics';
 
 const Navbar: React.FC = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -15,6 +16,10 @@ const Navbar: React.FC = () => {
   const isActive = (path: string) => location.pathname === path ? 'text-accent font-medium' : 'text-white hover:text-accent transition-colors';
   const mobileLinkClass = "block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-white/10 hover:text-accent";
   const closeAppointment = useCallback(() => setIsAppointmentOpen(false), []);
+  const openAppointment = () => {
+    trackAppointmentStart();
+    setIsAppointmentOpen(true);
+  };
 
   return (
     <nav className="bg-primary text-white sticky top-0 z-50 shadow-md">
@@ -36,7 +41,7 @@ const Navbar: React.FC = () => {
               <Link to="/products" className={isActive('/products')}>Colección</Link>
               <button
                 type="button"
-                onClick={() => setIsAppointmentOpen(true)}
+                onClick={openAppointment}
                 className="flex items-center gap-1 text-white transition-colors hover:text-accent"
               >
                 <CalendarDays size={16} />
@@ -84,7 +89,7 @@ const Navbar: React.FC = () => {
               type="button"
               onClick={() => {
                 setIsMobileOpen(false);
-                setIsAppointmentOpen(true);
+                openAppointment();
               }}
               className={`${mobileLinkClass} w-full text-left`}
             >

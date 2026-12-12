@@ -4,6 +4,7 @@ import { Product } from '../types';
 import { useCart } from '../App';
 import { ShoppingCart } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { trackSelectItem } from '../utils/analytics';
 
 interface ProductCardProps {
   product: Product;
@@ -21,6 +22,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     >
       <Link
         to={`/product/${product.id}`}
+        onClick={() => trackSelectItem(product)}
         className="aspect-square bg-gray-100 overflow-hidden relative block cursor-pointer"
         onFocus={() => setIsHovered(true)}
         onBlur={() => setIsHovered(false)}
@@ -36,7 +38,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="p-4 flex flex-col flex-1">
         <p className="text-xs text-accent font-bold uppercase tracking-wide mb-1">{product.material}</p>
         <h3 className="text-sm font-heading font-bold text-gray-900 flex-1">
-          <Link to={`/product/${product.id}`}>
+          <Link to={`/product/${product.id}`} onClick={() => trackSelectItem(product)}>
             <span aria-hidden="true" className="absolute inset-0" />
             {product.name}
           </Link>

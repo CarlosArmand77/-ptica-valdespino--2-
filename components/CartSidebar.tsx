@@ -12,7 +12,7 @@ const CartSidebar: React.FC = () => {
     if (isCartOpen) {
       trackViewCart(items, total);
     }
-  }, [isCartOpen, items, total]);
+  }, [isCartOpen]);
 
   if (!isCartOpen) return null;
 

@@ -4,6 +4,7 @@ import ProductCard from '../components/ProductCard';
 import { Product } from '../types';
 import { Filter, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { products as initialProducts } from '../data/products';
+import { trackViewItemList } from '../utils/analytics';
 
 const ITEMS_PER_PAGE = 12;
 
@@ -12,6 +13,10 @@ const Products: React.FC = () => {
   const [selectedMaterial, setSelectedMaterial] = useState<string>('All');
   const [selectedShape, setSelectedShape] = useState<string>('All');
   const [currentPage, setCurrentPage] = useState<number>(1);
+
+  useEffect(() => {
+    trackViewItemList(initialProducts);
+  }, []);
 
   // Reset page when filters change
   useEffect(() => {

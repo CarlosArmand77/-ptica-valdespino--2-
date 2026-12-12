@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CalendarDays, Clock3, X } from 'lucide-react';
 import { AppointmentRequest } from '../types';
+import { trackAppointmentSubmit } from '../utils/analytics';
 
 interface AppointmentModalProps {
   onClose: () => void;
@@ -54,6 +55,7 @@ const AppointmentModal: React.FC<AppointmentModalProps> = ({ onClose, onSubmit }
     setMessage('');
     try {
       await onSubmit(appointment);
+      trackAppointmentSubmit();
       setMessage('Solicitud enviada. Nos pondremos en contacto contigo para confirmar la cita.');
       form.reset();
     } catch (error) {
