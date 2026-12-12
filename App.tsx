@@ -1,6 +1,6 @@
 
 import React, { useState, createContext, useContext, ReactNode } from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CartSidebar from './components/CartSidebar';
@@ -10,6 +10,7 @@ import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
 import Contact from './pages/Contact';
 import { CartContextType, CartItem, Product } from './types';
+import { trackAddToCart, trackPageView } from './utils/analytics';
 
 // Cart Context Implementation
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -27,6 +28,7 @@ const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const addToCart = (product: Product) => {
+    trackAddToCart(product);
     setItems(prev => {
       const existing = prev.find(item => item.id === product.id);
       if (existing) {
@@ -54,10 +56,21 @@ const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   );
 };
 
+const AnalyticsRouteTracker: React.FC = () => {
+  const location = useLocation();
+
+  React.useEffect(() => {
+    trackPageView(`${location.pathname}${location.search}${location.hash}`, document.title);
+  }, [location.pathname, location.search, location.hash]);
+
+  return null;
+};
+
 const App: React.FC = () => {
   return (
     <CartProvider>
       <Router>
+        <AnalyticsRouteTracker />
         <ScrollToTop />
         <div className="flex flex-col min-h-screen font-sans bg-gray-50 text-gray-900">
           <Navbar />

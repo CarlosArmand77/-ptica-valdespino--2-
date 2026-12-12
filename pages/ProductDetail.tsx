@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { products } from '../data/products';
 import { useCart } from '../App';
 import { ShoppingBag, Shield, Activity, ArrowLeft, Star } from 'lucide-react';
+import { trackViewItem } from '../utils/analytics';
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -18,6 +19,12 @@ const ProductDetail: React.FC = () => {
   }, [id]);
 
   const product = products.find(p => p.id === Number(id));
+
+  useEffect(() => {
+    if (product) {
+      trackViewItem(product);
+    }
+  }, [product]);
 
   // Initialize image and handle variants
   useEffect(() => {
