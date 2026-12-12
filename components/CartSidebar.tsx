@@ -1,11 +1,18 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Trash2, ArrowRight } from 'lucide-react';
 import { useCart } from '../App';
+import { trackViewCart } from '../utils/analytics';
 
 const CartSidebar: React.FC = () => {
   const { isCartOpen, toggleCart, items, removeFromCart, total } = useCart();
+
+  useEffect(() => {
+    if (isCartOpen) {
+      trackViewCart(items, total);
+    }
+  }, [isCartOpen, items, total]);
 
   if (!isCartOpen) return null;
 

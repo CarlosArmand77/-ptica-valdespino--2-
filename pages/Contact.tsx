@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send, ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { trackContactSubmit } from '../utils/analytics';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -9,6 +10,7 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    trackContactSubmit();
     // Simulate submission
     setTimeout(() => setSubmitted(true), 1000);
   };
